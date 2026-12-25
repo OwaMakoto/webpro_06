@@ -1,5 +1,7 @@
+"use strict";
 const express = require("express");
 const app = express();
+
 
 app.set('view engine', 'ejs');
 app.use("/public", express.static(__dirname + "/public"));
@@ -65,7 +67,6 @@ app.get("/janken", (req, res) => {
 });
 
 
-
 let station = [
   { id:1, code:"JE01", name:"東京駅"},
   { id:2, code:"JE07", name:"舞浜駅"},
@@ -79,7 +80,6 @@ app.get("/keiyo", (req, res) => {
   // 本来ならここにDBとのやり取りが入る
   res.render('db1', { data: station });
 });
-
 
 app.get("/keiyo_add", (req, res) => {
   let id = req.query.id;
@@ -156,6 +156,67 @@ app.post("/keiyo2/update/:number", (req, res) => {
   res.redirect('/keiyo2' );
 });
 
+
+
+let nit_member = [
+  { id:1, name:"たかさき", role:"たかさき"},
+  { id:2, name:"野尻", role:"ニート"},
+  { id:3, name:"南", role:"居候"},
+  { id:4, name:"木島", role:"密着者"},
+];
+
+let nit_video = [
+  {id:1, title:"SKRYUが来た", date:"2023年6月12日", link:"https://youtu.be/_xM7Ez2dW1s?si=Do2BJKMkvIvHy7gK"},
+  {id:2, title:"【神回】ニートと居候とたかさきとブチギレ氏原さんでナポリタンを作ろう", date:"2024年7月27日", link:"https://youtu.be/OAo2Bh3jdyU?si=_Bc4GnBFPYyqQguW"},
+
+];
+
+app.get("/nit", (req, res) => {
+  //ニートと居候とたかさき
+    res.render('nit', {data: nit_member} );
+});
+
+
+
+let ujiue_member = [
+  { id:1, name:"氏原"},
+  { id:2, name:"上田"},
+  { id:3, name:"サカモト"},
+];
+
+let ujiue_video = [
+  {id:1, title:"【神回すぎ】深夜の酔った勢いで京都に行って、クソしんどい旅行プランをこなしてみた。", date:"2025年4月13日", link:"https://youtu.be/Pt-7k8EmwRs?si=9Q_CSYjoQU_sMlCW"},
+  {id:2, title:"【福岡】タイムスケジュールのＡＭとＰＭを入れ替えて旅行してみた。", date:"2025年5月25日", link:"https://youtu.be/CQgi7qbHalc?si=3OlYr9USyJA8L5pH"},
+
+];
+
+app.get("/ujiue", (req, res) => {
+  //うじとうえだ
+  res.render('ujiue', {data: ujiue_member} );
+});
+
+
+
+let raiju_member = [
+  { id:1, name:"ベテランち"},
+  { id:2, name:"かべ"},
+  { id:3, name:"今井チャンネル"},
+  { id:4, name:"アイデア官僚"},
+  { id:5, name:"喋ってなんぼ駒井"},
+
+];
+
+let raiju_video = [
+  {id:1, title:"【魔境】ベールに包まれた超エリート進学塾「鉄緑会」の実態を、元東大理3受験生がすべて教えます。", date:"2024年5月8日", link:"https://youtu.be/-2AZAWXt-Tk?si=otuxyhCjD54r4y2M"},
+  {id:2, title:"【神童】灘中にトップ合格した怪物・ネギに、首席への軌跡を全て聞きました", date:"2023年12月9日", link:"https://youtu.be/UHiVqlVbPAY?si=efYJPII98UseiO3J"},
+
+];
+
+
+app.get("/raiju", (req, res) => {
+  //雷獣
+  res.render('raiju', {data: raiju_member} );
+});
 
 
 

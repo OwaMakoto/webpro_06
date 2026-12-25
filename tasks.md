@@ -9,7 +9,7 @@ GithubのProjectよりも細かい単位で管理できるメリットがある�
 ※絵文字はGithub拡張なので，Github上で確認すること
 
 - [ ] 開発者向けドキュメントの作業
-  - [x] 対象とするシステムの決定 :thinking:
+  - [ ] 対象とするシステムの決定 :thinking:
   - [ ] データ構造の決定 :thinking:
   - [ ] ページ構造の検討 :thinking:
   - [ ] ページ遷移の検討 :thinking:
