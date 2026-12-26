@@ -171,17 +171,67 @@ let nit_video = [
 
 ];
 
+let nit_channel = { name:"ニートと居候とたかさき", genre:"日常系Vlog，コメディ", start:"2021年08月31日", subscribers:"62.4万人（2026年12月26日現在）" };
+
 app.get("/nit", (req, res) => {
   //ニートと居候とたかさき
-    res.render('nit', {data: nit_member} );
+  res.render('nit', { data: nit_channel });
+});
+
+app.get("/nit/member", (req, res) => {
+  //ニートと居候とたかさき
+    res.render('nit_member', {data: nit_member} );
+});
+
+app.get("/nit/video", (req, res) => {
+  res.render('nit_video', { data: nit_video });
+});
+
+app.get("/nit/member/create", (req, res) => {
+  res.redirect('/public/nit_member_new.html');
+});
+
+app.get("/nit/member/:number", (req, res) => {
+  const number = req.params.number;
+  const detail = nit_member[ number ];
+  res.render('nit_member_detail', { id: number, data: detail });
+});
+
+app.get("/nit/member/delete/:number", (req, res) => {
+  nit_member.splice( req.params.number, 1 );   // その番号の人を配列から消す
+  res.redirect('/nit/member');
+});
+
+app.get("/nit/member/edit/:number", (req, res) => {
+  const number = req.params.number;
+  const detail = nit_member[ number ];
+  res.render('nit_member_edit', { id: number, data: detail });
+});
+
+app.post("/nit/member/update/:number", (req, res) => {
+  const number = req.params.number;
+  nit_member[ number ].name = req.body.name;
+  nit_member[ number ].role = req.body.role;
+  res.redirect('/nit/member');
+});
+
+app.post("/nit/member", (req, res) => {
+  let id = 1;
+  for( let row of nit_member ) {
+    if( row.id >= id ) id = row.id + 1;
+  }
+  const name = req.body.name;
+  const role = req.body.role;
+  nit_member.push( { id: id, name: name, role: role } );
+  res.redirect('/nit/member');
 });
 
 
 
 let ujiue_member = [
-  { id:1, name:"氏原"},
-  { id:2, name:"上田"},
-  { id:3, name:"サカモト"},
+  { id:1, name:"氏原", role:"演者"},
+  { id:2, name:"上田", role:"ディレクター兼編集者兼撮影者"},
+  { id:3, name:"サカモト", role:"演者"},
 ];
 
 let ujiue_video = [
@@ -190,19 +240,67 @@ let ujiue_video = [
 
 ];
 
+let ujiue_channel = { name:"うじとうえだ", genre:"バラエティ，旅行系", start:"2024年08月29日", subscribers:"110万人（2026年12月26日現在）" };
+
 app.get("/ujiue", (req, res) => {
   //うじとうえだ
-  res.render('ujiue', {data: ujiue_member} );
+  res.render('ujiue', { data: ujiue_channel });
+});
+
+app.get("/ujiue/member", (req, res) => {
+  res.render('ujiue_member', { data: ujiue_member });
+});
+
+app.get("/ujiue/video", (req, res) => {
+  res.render('ujiue_video', { data: ujiue_video });
+});
+
+app.get("/ujiue/member/create", (req, res) => {
+  res.redirect('/public/ujiue_member_new.html');
+});
+
+app.get("/ujiue/member/:number", (req, res) => {
+  const number = req.params.number;
+  const detail = ujiue_member[ number ];
+  res.render('ujiue_member_detail', { id: number, data: detail });
+});
+
+app.get("/ujiue/member/delete/:number", (req, res) => {
+  ujiue_member.splice( req.params.number, 1 );   // その番号の人を配列から消す
+  res.redirect('/ujiue/member');
+});
+
+app.get("/ujiue/member/edit/:number", (req, res) => {
+  const number = req.params.number;
+  const detail = ujiue_member[ number ];
+  res.render('ujiue_member_edit', { id: number, data: detail });
+});
+
+app.post("/ujiue/member/update/:number", (req, res) => {
+  const number = req.params.number;
+  ujiue_member[ number ].name = req.body.name;
+  ujiue_member[ number ].role = req.body.role;
+  res.redirect('/ujiue/member');
+});
+
+app.post("/ujiue/member", (req, res) => {
+  let id = 1;
+  for( let row of ujiue_member ) {
+    if( row.id >= id ) id = row.id + 1;
+  }
+  const name = req.body.name;
+  const role = req.body.role;
+  ujiue_member.push( { id: id, name: name, role: role } );
+  res.redirect('/ujiue/member');
 });
 
 
-
 let raiju_member = [
-  { id:1, name:"ベテランち"},
-  { id:2, name:"かべ"},
-  { id:3, name:"今井チャンネル"},
-  { id:4, name:"アイデア官僚"},
-  { id:5, name:"喋ってなんぼ駒井"},
+  { id:1, name:"ベテランち", edu:"東京大学医学部医学科（在学中）"},
+  { id:2, name:"かべ", edu:"一橋大学商学部商学科（卒業）"},
+  { id:3, name:"今井チャンネル", edu:"東京大学理科二類（除籍）"},
+  { id:4, name:"アイデア官僚", edu:"一橋大学経済学部経済学科（卒業）"},
+  { id:5, name:"喋ってなんぼ駒井", edu:"東京大学教養学部教養学科超域文化科学分科文化人類学コース（卒業）"},
 
 ];
 
@@ -212,11 +310,61 @@ let raiju_video = [
 
 ];
 
+let raiju_channel = { name:"雷獣", genre:"コメディ，エンターテインメント", start:"2020年08月25日", subscribers:"50.3万人（2026年12月26日現在）" };
+
 
 app.get("/raiju", (req, res) => {
   //雷獣
-  res.render('raiju', {data: raiju_member} );
+  res.render('raiju', {data: raiju_channel} );
 });
+
+app.get("/raiju/member", (req, res) => {
+  res.render('raiju_member', { data: raiju_member });
+});
+
+app.get("/raiju/video", (req, res) => {
+  res.render('raiju_video', { data: raiju_video });
+});
+
+app.get("/raiju/member/create", (req, res) => {
+  res.redirect('/public/raiju_member_new.html');
+});
+
+app.get("/raiju/member/:number", (req, res) => {
+  const number = req.params.number;
+  const detail = raiju_member[ number ];
+  res.render('raiju_member_detail', { id: number, data: detail });
+});
+
+app.get("/raiju/member/delete/:number", (req, res) => {
+  raiju_member.splice( req.params.number, 1 );   // その番号の人を配列から消す
+  res.redirect('/raiju/member');
+});
+
+app.get("/raiju/member/edit/:number", (req, res) => {
+  const number = req.params.number;
+  const detail = raiju_member[ number ];
+  res.render('raiju_member_edit', { id: number, data: detail });
+});
+
+app.post("/raiju/member/update/:number", (req, res) => {
+  const number = req.params.number;
+  raiju_member[ number ].name = req.body.name;
+  raiju_member[ number ].edu = req.body.edu;
+  res.redirect('/raiju/member');
+});
+
+app.post("/raiju/member", (req, res) => {
+  let id = 1;
+  for( let row of raiju_member ) {
+    if( row.id >= id ) id = row.id + 1;
+  }
+  const name = req.body.name;
+  const edu = req.body.edu;
+  raiju_member.push( { id: id, name: name, edu: edu } );
+  res.redirect('/raiju/member');
+});
+
 
 
 

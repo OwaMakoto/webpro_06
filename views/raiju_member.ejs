@@ -1,0 +1,21 @@
+<!Doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>雷獣</title>
+</head>
+<body>
+  <h2>雷獣のメンバー</h2>
+  <table>
+    <tr><th>メンバー</th><th>学歴</th></tr>
+      <% let number = 0 %>
+      <% for( let row of data ) { %>
+        <tr><td><a href="/raiju/member/<%= number %>"><%= row.name %></a></td>
+        <td><%= row.edu %></td></tr>
+        <% number += 1 %>
+      <% } %>
+  </table><br>
+  <a href="/raiju/member/create">追加</a><br>
+  <a href="/raiju">チャンネルトップページ</a>
+</body>
+</html>

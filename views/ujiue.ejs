@@ -1,0 +1,20 @@
+<!Doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title><%= data.name %></title>
+</head>
+<body>
+  <h2><%= data.name %></h2>
+  <table>
+    <tr><th>項目</th><th>内容</th></tr>
+    <tr><td>チャンネル名</td><td><%= data.name %></td></tr>
+    <tr><td>ジャンル</td><td><%= data.genre %></td></tr>
+    <tr><td>開設日</td><td><%= data.start %></td></tr>
+    <tr><td>登録者数</td><td><%= data.subscribers %></td></tr>
+  </table>
+  <br>
+  <a href="/ujiue/member">メンバー一覧</a><br>
+  <a href="/ujiue/video">動画一覧</a>
+</body>
+</html>

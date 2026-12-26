@@ -1,0 +1,21 @@
+<!Doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>ニートと居候とたかさき</title>
+</head>
+<body>
+  <h2>ニートと居候とたかさきのメンバー</h2>
+  <table>
+    <tr><th>メンバー</th><th>役割</th></tr>
+      <% let number = 0 %>
+      <% for( let row of data ) { %>
+        <tr><td><a href="/nit/member/<%= number %>"><%= row.name %></a></td>
+        <td><%= row.role %></td></tr>
+        <% number += 1 %>
+      <% } %>
+  </table><br>
+  <a href="/nit/member/create">追加</a><br>
+  <a href="/nit">チャンネルトップページ</a>
+</body>
+</html>
