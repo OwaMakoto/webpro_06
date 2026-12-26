@@ -105,4 +105,8 @@ IDは「今あるIDの最大値＋1」とする．`length + 1`にすると，削
 
 ### `GET /ujiue/video`
 `ujiue_video`を`ujiue_video.ejs`に渡し，タイトル・投稿日・YouTubeへのリンクを表で表示する．
-YouTubeへのリンクには，YouTubeを見た後に元のページへ戻りやすくするために`target="_blank"`を使用した．
+
+## 5. 授業で使っていない技術
+| 技術 | 概要 | 採用理由 |
+|---|---|---|
+| `target="_blank"` | リンク先を新しいタブで開くHTMLの属性 | YouTubeを見た後に元のページへ戻りやすくするため |
